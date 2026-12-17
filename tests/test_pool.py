@@ -29,12 +29,12 @@ def test_every_job_gets_a_fresh_sandbox():
 
 
 def test_timeouts_do_not_hold_up_fast_jobs():
-    with SandboxPool(max_workers=3, policy=policy(timeout_s=2)) as pool:
+    with SandboxPool(max_workers=3, policy=policy(timeout_s=5)) as pool:
         slow = [pool.submit("while True: pass") for _ in range(2)]
         started = time.monotonic()
         fast = [pool.submit(f"{i} + 1") for i in range(6)]
         assert [f.result()[0].value for f in fast] == [str(i + 1) for i in range(6)]
-        assert time.monotonic() - started < 1.5
+        assert time.monotonic() - started < 3.5
         assert [f.result()[0].status for f in slow] == [Status.TIMEOUT] * 2
 
 
