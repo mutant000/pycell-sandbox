@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pycell-sandbox"
+version = "0.1.0"
+description = "Stateful Python cell execution in a resource-limited child process, for agents and evaluation harnesses."
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "mutant000" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["sandbox", "code-execution", "rlimit", "audit-hook", "agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Interpreters",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
