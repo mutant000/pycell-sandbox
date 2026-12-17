@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "pycell-sandbox"
 version = "0.1.0"
 description = "Stateful Python cell execution in a resource-limited child process, for agents and evaluation harnesses."
+readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "mutant000" }]
